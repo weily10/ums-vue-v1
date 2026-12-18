@@ -61,6 +61,7 @@ import TopicInsightAnalysis from '../pages/TopicInsightAnalysis.vue'
 import LoginView from "../pages/LoginPage.vue"
 import ContentLayout from '../layouts/ContentLayout.vue'
 import AuthLayout from '../layouts/AuthLayout.vue'
+import SignUpPage from '../pages/SignUpPage.vue'
 
 
 
@@ -75,6 +76,12 @@ const routes = [
                 name: "Login",
                 component: LoginView,
             },
+             {
+                path: "register",
+                name: "Register",
+                component: SignUpPage,
+            },
+            
         ],
     },
 
