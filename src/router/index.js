@@ -91,7 +91,7 @@ const routes = [
         meta: { requiresAuth: true },
         children: [
             {
-                path: "",
+                path: "/home",
                 name: "Home",
                 component: HomeView,
             },
@@ -463,7 +463,7 @@ const router = createRouter({
 export default router
 
 router.beforeEach((to) => {
-    const isLoggedIn = localStorage.getItem('token') // swap for your auth store
+    const isLoggedIn = sessionStorage.getItem('token')  
     if (to.meta.requiresAuth && !isLoggedIn) return { name: 'Login' }
     if (to.name === 'login' && isLoggedIn) return { name: 'Home' }
 })

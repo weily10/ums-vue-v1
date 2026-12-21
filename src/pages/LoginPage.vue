@@ -1,11 +1,11 @@
 <script setup>
 import { reactive, ref, computed } from 'vue'
 import router from '../router';
+import api from '../api/axios.js'
 
-const props = defineProps({
-  isLoading: { type: Boolean, default: false },
-})
 
+
+const submitting = ref(false)
 const emit = defineEmits(['submit'])
 
 const roleOptions = [
@@ -32,10 +32,29 @@ const errors = computed(() => ({
 
 const isInvalid = computed(() => !!errors.value.username || !!errors.value.password)
 
-function onSubmit() {
-  touched.username = true
-  touched.password = true
-  if (props.isLoading || isInvalid.value) return
+async function onSubmit() {
+  touched.username = touched.password = true
+  if (submitting.value || isInvalid.value) return
+
+  try {
+    await api.post('/api/auth/login', {
+      username: form.username,
+      password: form.password,
+    }).then(res => {
+      console.log(res);
+      
+      sessionStorage.setItem('token',res.data.token,)
+      router.push('/home')
+    })
+
+  } catch (e) {
+    console.log(e);
+
+  } finally {
+    submitting.value = false
+  }
+
+  if (isInvalid.value) return
   emit('submit', { ...form })
 }
 </script>
@@ -86,7 +105,7 @@ function onSubmit() {
 
           <button type="submit" class="btn btn-primary w-100" :disabled="isLoading || isInvalid" @click="onSubmit()">
             <span v-if="isLoading" class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
-            {{ isLoading ? 'Signing in…' : 'Sign in' }}
+            {{ submitting ? 'Signing in…' : 'Sign in' }}
           </button>
 
           <div class="text-center mt-3">
