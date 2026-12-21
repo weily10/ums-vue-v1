@@ -449,7 +449,7 @@ const setSubitemAcc = (index) => (el) => {
 
 						</div>
 						<div class="">
-							<RouterLink to="/">
+							<RouterLink to="/home">
 								<span class="fs-3 fw-bolder" style="color:#0055AF">DEMO </span>
 							</RouterLink>
 
