@@ -1,12 +1,14 @@
 <script setup>
 import { ref, onMounted, watch, onUnmounted } from 'vue';
 import { useRoute } from 'vue-router';
+import router from '../router';
 import api from '../api/axios'
 
 let menuItems = ref([])
 const innerwidth = ref(window.innerWidth)
 const routePath = useRoute()
-const activeItem = ref(null)
+
+ const activeItem = ref(null)
 const subitemAcc = ref([])
 
 
@@ -402,6 +404,11 @@ watch((innerwidth) => {
 const setSubitemAcc = (index) => (el) => {
 	subitemAcc.value[index] = el;
 }
+
+function logout(){
+	sessionStorage.removeItem('token')
+	router.push('/login')
+}
 </script> 
 
 
@@ -534,8 +541,8 @@ const setSubitemAcc = (index) => (el) => {
 						</div>
 					</nav>
 					<div class="position-sticky top-100 ">
-						<div class="p-3 border-top">
-							<a class="logout-btn rounded-pill" href="./login.html">登出 </a>
+						<div class="p-3 border-top"> 
+							<button class="logout-btn rounded-pill" @click="logout">登出 </button>
 						</div>
 					</div>
 				</div>
